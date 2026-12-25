@@ -6,6 +6,10 @@ A complete beginner-friendly analysis of 1,470 IBM employee records.
 
 The HR team needs to understand which workforce factors are associated with employee attrition and where retention interventions may be most useful.
 
+## Objective
+
+Calculate the employee attrition rate and identify workforce groups associated with higher attrition so HR can prioritize further investigation and retention actions.
+
 ## Dataset
 
 - Source: IBM HR Analytics Employee Attrition dataset distributed through Kaggle
@@ -14,7 +18,16 @@ The HR team needs to understand which workforce factors are associated with empl
 
 ## Tools
 
-Python, pandas, SQLite, Excel/WPS, Power BI or compatible browser dashboard, GitHub.
+Python, pandas, SQLite, Excel/WPS, HTML dashboard, GitHub, and Power BI specification files.
+
+## Workflow
+
+1. Preserve the original CSV in `01_Raw_Data`.
+2. Check missing values, duplicate employees, and constant columns.
+3. Clean and add reporting groups with `07_Python_Scripts/clean_and_analyze_hr.py`.
+4. Analyze groups with SQLite and `03_SQL_Queries/hr_attrition_analysis.sql`.
+5. Review the screenshots and HTML dashboard in `04_PowerBI_Dashboard`.
+6. Read `05_Project_Documentation/project_report.md` for the complete findings.
 
 ## Cleaning summary
 
@@ -37,6 +50,23 @@ Python, pandas, SQLite, Excel/WPS, Power BI or compatible browser dashboard, Git
 | Average age | 36.92 |
 | Average tenure | 7.01 years |
 
+## Dashboard
+
+This is a static HTML dashboard with real values and chart images, not a native Power BI `.pbix` file.
+
+![Employee Attrition Overview](06_Screenshots/attrition_overview.png)
+![Attrition by Department](06_Screenshots/attrition_by_department.png)
+![Attrition by Overtime](06_Screenshots/attrition_by_overtime.png)
+![Attrition by Job Role](06_Screenshots/attrition_by_job_role.png)
+
+Open `04_PowerBI_Dashboard/hr_attrition_dashboard.html` directly in Safari or double-click it from Finder. For HTTP viewing:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open `http://127.0.0.1:8765/04_PowerBI_Dashboard/hr_attrition_dashboard.html`.
+
 ## Genuine insights
 
 1. Employees working overtime had a 30.53% attrition rate versus 10.44% for employees not working overtime.
@@ -58,12 +88,18 @@ Python, pandas, SQLite, Excel/WPS, Power BI or compatible browser dashboard, Git
 
 These findings show differences in the dataset. They do not prove that overtime, age, income, or tenure cause attrition. A change in one metric can be connected to many unmeasured factors.
 
+## Limitations
+
+This is a cross-sectional employee dataset, not a controlled experiment. It does not prove causation and does not include every possible reason for leaving. Small employee groups can produce unstable percentages. Findings should guide further HR research and pilot programs.
+
+## Conclusion
+
+The overall attrition rate is 16.12%. Overtime, lower income, early tenure, young age, Sales roles, and low satisfaction groups show higher attrition and are priorities for follow-up, not automatic proof of cause.
+
 ## Reproduce
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install pandas openpyxl matplotlib seaborn
-.venv/bin/python "HR Employee Attrition Analysis/07_Python_Scripts/clean_and_analyze_hr.py"
+.venv/bin/python "07_Python_Scripts/clean_and_analyze_hr.py"
 ```
-
-Open `04_PowerBI_Dashboard/hr_attrition_dashboard.html` in a browser for the implemented dashboard view.
