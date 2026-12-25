@@ -14,12 +14,31 @@
     .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
     .chart img{width:100%;border-radius:8px;background:white}
     .wide{grid-column:1/-1}
+    .filters{display:flex;gap:12px;margin:16px 0;align-items:center;flex-wrap:wrap}
+    select{padding:8px;border:1px solid #b8c4d1;border-radius:6px}
+    #filteredValue{font-weight:700;color:#4f6488}
     @media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.wide{grid-column:auto}}
   </style>
 </head>
 <body>
 <header><h1>HR Employee Attrition Dashboard</h1><p>Analysis of 1,470 IBM employee records</p></header>
 <main>
+  <section class="filters" aria-label="Dashboard filters">
+    <label for="departmentFilter">Department:</label>
+    <select id="departmentFilter">
+      <option value="All">All departments</option>
+      <option value="Sales">Sales</option>
+      <option value="Human Resources">Human Resources</option>
+      <option value="Research & Development">Research & Development</option>
+    </select>
+    <label for="overtimeFilter">Overtime:</label>
+    <select id="overtimeFilter">
+      <option value="All">All employees</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+    <span id="filteredValue">Overall attrition: 16.12%</span>
+  </section>
   <section class="kpis">
     <div class="card"><div>Employees</div><div class="value">1,470</div></div>
     <div class="card"><div>Employees Leaving</div><div class="value">237</div></div>
@@ -33,5 +52,24 @@
     <div class="card wide chart"><h2>Job Role</h2><img src="../../06_Screenshots/attrition_by_job_role.png" alt="Job role attrition"></div>
   </section>
 </main>
+<script>
+const departmentRate = {
+  "Sales": 20.63,
+  "Human Resources": 19.05,
+  "Research & Development": 13.84
+};
+const overtimeRate = {"Yes": 30.53, "No": 10.44};
+function updateFilteredValue() {
+  const department = document.getElementById("departmentFilter").value;
+  const overtime = document.getElementById("overtimeFilter").value;
+  let text = "Overall attrition: 16.12%";
+  if (department !== "All") text = `${department} attrition: ${departmentRate[department].toFixed(2)}%`;
+  if (overtime !== "All") text = `Overtime ${overtime} attrition: ${overtimeRate[overtime].toFixed(2)}%`;
+  if (department !== "All" && overtime !== "All") text = `${department} with overtime ${overtime}: use SQL/CSV for combined-filter validation`;
+  document.getElementById("filteredValue").textContent = text;
+}
+document.getElementById("departmentFilter").addEventListener("change", updateFilteredValue);
+document.getElementById("overtimeFilter").addEventListener("change", updateFilteredValue);
+</script>
 </body>
 </html>
