@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Attrition Dashboard</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#f5f6fa;color:#1f2937}
+    header{background:#4f6488;color:white;padding:24px}
+    main{padding:24px;max-width:1200px;margin:auto}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 8px #dde3ec}
+    .value{font-size:28px;font-weight:700;color:#4f6488}
+    .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .chart img{width:100%;border-radius:8px;background:white}
+    .wide{grid-column:1/-1}
+    @media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header><h1>HR Employee Attrition Dashboard</h1><p>Analysis of 1,470 IBM employee records</p></header>
+<main>
+  <section class="kpis">
+    <div class="card"><div>Employees</div><div class="value">1,470</div></div>
+    <div class="card"><div>Employees Leaving</div><div class="value">237</div></div>
+    <div class="card"><div>Attrition Rate</div><div class="value">16.12%</div></div>
+    <div class="card"><div>Average Age</div><div class="value">36.92</div></div>
+  </section>
+  <section class="charts">
+    <div class="card wide chart"><h2>Attrition Overview</h2><img src="../../06_Screenshots/attrition_overview.png" alt="Attrition overview"></div>
+    <div class="card chart"><h2>Department</h2><img src="../../06_Screenshots/attrition_by_department.png" alt="Department attrition"></div>
+    <div class="card chart"><h2>Overtime</h2><img src="../../06_Screenshots/attrition_by_overtime.png" alt="Overtime attrition"></div>
+    <div class="card wide chart"><h2>Job Role</h2><img src="../../06_Screenshots/attrition_by_job_role.png" alt="Job role attrition"></div>
+  </section>
+</main>
+</body>
+</html>
